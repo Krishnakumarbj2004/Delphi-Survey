@@ -18,3 +18,8 @@ create policy "anyone can read"   on responses for select using (true);
 -- no update/delete policies => participants cannot tamper with data
 
 alter publication supabase_realtime add table responses;
+
+-- Newer Supabase projects do NOT auto-grant table access to the API roles.
+-- Without these two lines every request fails with "permission denied for table responses".
+grant usage on schema public to anon;
+grant select, insert on public.responses to anon;

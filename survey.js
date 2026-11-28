@@ -39,7 +39,8 @@
     btn.textContent = "Submit";
     if (!res.ok) { // network/db failure: keep selection, allow retry
       btn.disabled = false;
-      $("msg").textContent = "Couldn't send (check your connection). Please tap Submit again.";
+      console.error("submit failed:", res.error);
+      $("msg").textContent = "Couldn't send (check your connection). Please tap Submit again." + (res.error ? " [" + res.error.slice(0, 80) + "]" : "");
       return;
     }
     state.answered[q.id] = true; save();
