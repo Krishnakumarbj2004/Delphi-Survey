@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Survey</title><link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap"><div class="card">
+  <h1 id="progress" class="muted"></h1>
+  <div id="form">
+    <div class="q" id="qtext"></div>
+    <div id="options"></div>
+    <button id="submit" disabled>Submit</button>
+    <button id="next" class="hidden">Next Question →</button>
+  </div>
+  <div id="done" class="hidden"><div class="q">✅ Thank you! Your responses have been recorded.</div></div>
+  <div class="msg" id="msg"></div>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
+<script src="survey.js"></script>
+</body></html>

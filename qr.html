@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Scan to answer</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap" style="text-align:center"><div class="card">
+<h1>📱 Scan to take the survey</h1>
+<div id="qr" style="display:inline-block;margin:16px;padding:12px;background:#fff"></div>
+<div class="muted" id="url"></div>
+<p class="muted">URL is auto-detected from this page's address. Open this page on the deployed site (not localhost) so phones can reach it.</p>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+const url = new URL("index.html", location.href).href;
+document.getElementById("url").textContent = url;
+new QRCode(document.getElementById("qr"), { text: url, width: 320, height: 320, correctLevel: QRCode.CorrectLevel.M });
+</script></body></html>
