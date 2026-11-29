@@ -9,7 +9,9 @@
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
-const url = new URL("index.html", location.href).href;
+const PUBLIC_URL = "https://krishnakumarbj2004.github.io/Delphi-Survey/index.html";
+const local = /^(localhost|127\.|192\.168\.|10\.|0\.0\.0\.0)/.test(location.hostname) || location.protocol === "file:";
+const url = local ? PUBLIC_URL : new URL("index.html", location.href).href;
 document.getElementById("url").textContent = url;
 new QRCode(document.getElementById("qr"), { text: url, width: 320, height: 320, correctLevel: QRCode.CorrectLevel.M });
 </script></body></html>
