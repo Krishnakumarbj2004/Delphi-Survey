@@ -40,6 +40,7 @@
     if (!res.ok) { // network/db failure: keep selection, allow retry
       btn.disabled = false;
       console.error("submit failed:", res.error);
+      if (!(await DB.isOpen())) { closedUI(); return; }
       $("msg").textContent = "Couldn't send (check your connection). Please tap Submit again." + (res.error ? " [" + res.error.slice(0, 80) + "]" : "");
       return;
     }
@@ -54,4 +55,7 @@
   };
   $("next").onclick = () => { idx++; $("msg").className = "msg"; show(); };
   show();
+  function closedUI() { $("form").classList.add("hidden"); $("msg").className = "msg"; $("progress").textContent = "";
+    $("done").classList.remove("hidden"); $("done").textContent = "This survey is currently closed."; }
+  DB.isOpen().then(open => { if (!open && idx < C.QUESTIONS.length) closedUI(); });
 })();

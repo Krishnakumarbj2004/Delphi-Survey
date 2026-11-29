@@ -16,3 +16,18 @@ button:disabled{background:#b8c3e6;cursor:not-allowed}
 .charts .card{text-align:center}
 .status{font-size:.85rem}
 input[type=password]{width:100%;padding:12px;font-size:1rem;border:2px solid #dde;border-radius:8px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 18px}
+.tabs button{width:auto;margin:0;padding:10px 18px;font-size:1rem;background:#fff;color:#3b6cf6;border:2px solid #3b6cf6}
+.tabs button.on{background:#3b6cf6;color:#fff}
+.page{max-width:760px;margin:0 auto}
+.page .card{margin-bottom:18px}
+.page canvas{max-height:380px}
+table.res{width:100%;border-collapse:collapse;margin-top:14px;text-align:left}
+table.res td,table.res th{padding:8px;border-bottom:1px solid #eef}
+table.res .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+.set h2{font-size:1rem;margin:0 0 4px}.set p{margin:2px 0 10px;font-size:.9rem}
+.set .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.set button{width:auto;margin:0;padding:10px 16px;font-size:.95rem}
+.set button.danger{background:#d93025}.set button.alt{background:#fff;color:#3b6cf6;border:2px solid #3b6cf6}
+.set input[type=text],.set input[type=number],.set select{padding:10px;font-size:1rem;border:2px solid #dde;border-radius:8px}
+.big{font-size:1.6rem;font-weight:600}

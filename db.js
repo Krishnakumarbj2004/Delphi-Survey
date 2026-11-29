@@ -34,15 +34,36 @@
       if (demo) return readDemo();
       try {
         const { data, error } = await sb.from("responses")
-          .select("question_id,answer").eq("survey_id", C.SURVEY_ID).limit(5000);
+          .select("question_id,answer,device_id,created_at").eq("survey_id", C.SURVEY_ID).limit(5000);
         return error ? null : data;
       } catch (e) { return null; }
+    },
+    async isOpen() {
+      if (demo) return localStorage.getItem(KEY + "_closed") !== "1";
+      try { const { data, error } = await sb.rpc("survey_is_open", { p_survey: C.SURVEY_ID }); return error ? true : data !== false; }
+      catch (e) { return true; }
+    },
+    // admin ops: return {ok:true,n} | {ok:false,error}
+    async setOpen(pass, open) {
+      if (demo) { localStorage.setItem(KEY + "_closed", open ? "0" : "1"); return { ok: true }; }
+      const { error } = await sb.rpc("admin_set_open", { p_pass: pass, p_survey: C.SURVEY_ID, p_open: open });
+      return error ? { ok: false, error: error.message } : { ok: true };
+    },
+    async clear(pass, qid) { // qid null = all questions
+      if (demo) {
+        const rows = readDemo(), keep = qid == null ? [] : rows.filter(r => r.question_id !== qid);
+        localStorage.setItem(KEY, JSON.stringify(keep));
+        try { new BroadcastChannel("survey").postMessage("change"); } catch (e) {}
+        return { ok: true, n: rows.length - keep.length };
+      }
+      const { data, error } = await sb.rpc("admin_clear", { p_pass: pass, p_survey: C.SURVEY_ID, p_question: qid });
+      return error ? { ok: false, error: error.message } : { ok: true, n: data };
     },
     // calls cb() whenever something may have changed
     subscribe(cb) {
       if (demo) { try { new BroadcastChannel("survey").onmessage = cb; } catch (e) {} return; }
       sb.channel("responses-" + C.SURVEY_ID)
-        .on("postgres_changes", { event: "INSERT", schema: "public", table: "responses" }, cb)
+        .on("postgres_changes", { event: "*", schema: "public", table: "responses" }, cb)
         .subscribe();
     }
   };
