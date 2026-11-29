@@ -17,7 +17,9 @@ create policy "anyone can submit" on responses for insert with check (true);
 create policy "anyone can read"   on responses for select using (true);
 -- no update/delete policies => participants cannot tamper with data
 
-alter publication supabase_realtime add table responses;
+do $$ begin
+  alter publication supabase_realtime add table responses;
+exception when duplicate_object then null; end $$;
 
 -- Newer Supabase projects do NOT auto-grant table access to the API roles.
 -- Without these two lines every request fails with "permission denied for table responses".
