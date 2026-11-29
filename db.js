@@ -38,6 +38,15 @@
         return error ? null : data;
       } catch (e) { return null; }
     },
+    // question ids this device has answered on the server, or null if unreachable
+    async myAnswered(device_id) {
+      if (demo) return readDemo().filter(r => r.device_id === device_id).map(r => r.question_id);
+      try {
+        const { data, error } = await sb.from("responses").select("question_id")
+          .eq("survey_id", C.SURVEY_ID).eq("device_id", device_id);
+        return error ? null : data.map(r => r.question_id);
+      } catch (e) { return null; }
+    },
     async isOpen() {
       if (demo) return localStorage.getItem(KEY + "_closed") !== "1";
       try { const { data, error } = await sb.rpc("survey_is_open", { p_survey: C.SURVEY_ID }); return error ? true : data !== false; }

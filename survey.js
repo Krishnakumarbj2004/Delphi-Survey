@@ -11,8 +11,11 @@
       const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); });
   }
 
-  let idx = C.QUESTIONS.findIndex(q => !state.answered[q.id]);
-  if (idx === -1) idx = C.QUESTIONS.length; // all done
+  let idx = 0;
+  function computeIdx() {
+    idx = C.QUESTIONS.findIndex(q => !state.answered[q.id]);
+    if (idx === -1) idx = C.QUESTIONS.length; // all done
+  }
 
   function show() {
     $("msg").textContent = "";
@@ -54,8 +57,13 @@
     else { idx++; setTimeout(() => { $("msg").className = "msg"; show(); }, 900); }
   };
   $("next").onclick = () => { idx++; $("msg").className = "msg"; show(); };
-  show();
+  // The server is the source of truth: if the admin cleared responses, this phone may answer again.
+  $("form").classList.add("hidden");
+  DB.myAnswered(state.device_id).then(list => {
+    if (list) { state.answered = {}; list.forEach(id => state.answered[id] = true); save(); }
+    computeIdx(); $("form").classList.remove("hidden"); $("done").classList.add("hidden"); show();
+    DB.isOpen().then(open => { if (!open && idx < C.QUESTIONS.length) closedUI(); });
+  });
   function closedUI() { $("form").classList.add("hidden"); $("msg").className = "msg"; $("progress").textContent = "";
     $("done").classList.remove("hidden"); $("done").textContent = "This survey is currently closed."; }
-  DB.isOpen().then(open => { if (!open && idx < C.QUESTIONS.length) closedUI(); });
 })();

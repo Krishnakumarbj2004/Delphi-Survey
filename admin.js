@@ -101,7 +101,7 @@
     <div class="card"><h2>Links</h2>
       <p><a href="${base}index.html" target="_blank">Survey page</a> · <a href="${base}qr.html" target="_blank">QR page (projector)</a></p></div>
     <div class="card"><h2 style="color:#d93025">Clear responses</h2>
-      <p class="muted">Permanently deletes votes — use this to wipe test data before the real event. Phones that already answered stay marked as answered locally, so use a new browser/incognito (or change <code>SURVEY_ID</code> in config.js) when re-testing from the same phone.</p>
+      <p class="muted">Permanently deletes votes — use this to wipe test data before the real event. Phones that already answered can answer again after a clear.</p>
       <div class="row"><select id="sClr"><option value="all">All questions</option>${C.QUESTIONS.map(q => `<option value="${q.id}">Question ${q.id} only</option>`).join("")}</select>
       <button class="danger" id="bClr">Clear…</button></div><div class="msg" id="mClr"></div></div>
     <div class="card"><h2>Session</h2><div class="row"><button class="alt" id="bRef">Refresh now</button><button class="alt" id="bOut">Log out</button></div></div>`;
